@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Cyber Security Department</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a2a5e'/><path d='M16 6l8 4v8c0 5-8 9-8 9s-8-4-8-9v-8z' fill='%2300bcd4'/></svg>" />
+  <style>
+
+    /* ===== CONTACT LAYOUT ===== */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ===== LEFT PANEL ===== */
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* --- Dept Info Card --- */
+    .dept-card {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #0d47a1 100%);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .dept-card::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 140px; height: 140px;
+      background: rgba(0,188,212,0.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .dept-card-header {
+      padding: 24px 24px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .dept-shield {
+      width: 44px;
+      height: 44px;
+      background: rgba(0,188,212,0.2);
+      border: 1.5px solid rgba(0,188,212,0.4);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dept-shield svg { width: 22px; height: 22px; fill: #00bcd4; }
+
+    .dept-card-header-text .label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: rgba(0,188,212,0.8);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .dept-card-header-text .title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+
+    .dept-info-list {
+      padding: 8px 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dept-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 13px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background var(--transition);
+    }
+
+    .dept-info-item:last-child { border-bottom: none; }
+    .dept-info-item:hover { background: rgba(255,255,255,0.04); }
+
+    .dept-info-icon {
+      width: 34px;
+      height: 34px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .dept-info-icon svg { width: 16px; height: 16px; fill: #00bcd4; }
+
+    .dept-info-body { flex: 1; min-width: 0; }
+
+    .dept-info-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+
+    .dept-info-value {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .dept-info-value a {
+      color: #00e5ff;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .dept-info-value a:hover { color: #fff; }
+
+    /* --- Hours Card --- */
+    .hours-card {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .hours-card-header {
+      background: var(--off-white);
+      border-bottom: 1px solid var(--light-gray);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hours-card-header .hicon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, #00838f, #1565c0);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hours-card-header .hicon svg { width: 15px; height: 15px; fill: #fff; }
+
+    .hours-card-header span {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    .hours-table { width: 100%; border-collapse: collapse; }
+
+    .hours-table tr { border-bottom: 1px solid var(--light-gray); }
+    .hours-table tr:last-child { border-bottom: none; }
+
+    .hours-table td {
+      padding: 11px 20px;
+      font-size: 0.88rem;
+    }
+
+    .hours-table td:first-child {
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .hours-table td.closed { color: #e53935; }
+
+    .hours-note {
+      padding: 10px 20px;
+      background: rgba(0,188,212,0.05);
+      border-top: 1px solid rgba(0,188,212,0.1);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--mid-gray);
+    }
+
+    /* --- Map Card --- */
+    .map-card {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .map-card-header {
+      background: var(--off-white);
+      border-bottom: 1px solid var(--light-gray);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .map-card-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .map-card-header .micon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, #ad1457, #1565c0);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-card-header .micon svg { width: 15px; height: 15px; fill: #fff; }
+
+    .map-card-header span {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    /* Location selector */
+    .loc-select {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text);
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 6px;
+      padding: 5px 8px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color var(--transition);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238da0b8'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+      background-size: 18px;
+      padding-right: 26px;
+    }
+
+    .loc-select:focus { border-color: var(--accent-light); }
+
+    .map-frame-wrap {
+      position: relative;
+      height: 240px;
+      background: #e0e8f0;
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .map-open-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      background: var(--off-white);
+      border-top: 1px solid var(--light-gray);
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background var(--transition);
+    }
+
+    .map-open-btn:hover { background: var(--light-gray); }
+    .map-open-btn svg { width: 14px; height: 14px; fill: var(--accent); }
+
+    /* ===== RIGHT PANEL — FORM ===== */
+    .form-panel {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .form-hdr {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary) 60%, #0d47a1);
+      padding: 30px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-hdr::before {
+      content: '';
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 150px; height: 150px;
+      background: rgba(0,188,212,0.1);
+      border-radius: 50%;
+    }
+
+    .form-hdr-badge {
+      display: inline-block;
+      background: rgba(0,188,212,0.18);
+      border: 1px solid rgba(0,188,212,0.35);
+      color: #00bcd4;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-hdr h2 {
+      color: #fff;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-hdr p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.87rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-body { padding: 32px 36px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-row.full { grid-template-columns: 1fr; }
+
+    .fgroup {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .flabel {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .flabel .req { color: #e53935; margin-left: 2px; }
+
+    .finput,
+    .fselect,
+    .ftextarea {
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      color: var(--text);
+      background: var(--off-white);
+      border: 1.5px solid var(--light-gray);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      outline: none;
+      width: 100%;
+      transition: all var(--transition);
+    }
+
+    .finput:focus,
+    .fselect:focus,
+    .ftextarea:focus {
+      border-color: var(--accent-light);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(21,101,192,0.08);
+    }
+
+    .finput.error { border-color: #e53935; }
+
+    .finput::placeholder,
+    .ftextarea::placeholder { color: var(--mid-gray); font-size: 0.88rem; }
+
+    .fselect {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238da0b8'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 20px;
+      padding-right: 38px;
+    }
+
+    .ftextarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+
+    .fcheck {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .fcheck input {
+      width: 17px; height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .fcheck span {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.55;
+    }
+
+    .btn-send {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary), #1e88e5);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-send::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-send:hover::before { left: 100%; }
+    .btn-send:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(10,42,94,0.3); }
+    .btn-send svg { width: 18px; height: 18px; fill: #fff; }
+
+    .form-secure {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--mid-gray);
+      margin-top: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Success */
+    #formSuccess {
+      display: none;
+      text-align: center;
+      padding: 56px 36px;
+    }
+
+    .success-circle {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, #1b8a4a, #00bcd4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both;
+    }
+
+    .success-circle svg { width: 36px; height: 36px; fill: #fff; }
+
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    #formSuccess h3 { font-size: 1.5rem; margin-bottom: 8px; }
+    #formSuccess p { font-size: 0.95rem; color: var(--text-light); }
+
+    .success-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(27,138,74,0.08);
+      border: 1px solid rgba(27,138,74,0.2);
+      color: var(--success);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-top: 16px;
+    }
+
+    /* ===== QUICK CHANNELS ===== */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .channel-card {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: all var(--transition);
+    }
+
+    .channel-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px var(--shadow-deep);
+      border-color: rgba(21,101,192,0.2);
+    }
+
+    .channel-icon {
+      width: 52px; height: 52px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .channel-icon svg { width: 24px; height: 24px; fill: #fff; }
+
+    .channel-card h4 { font-size: 0.98rem; margin-bottom: 5px; }
+    .channel-card p { font-size: 0.83rem; color: var(--text-light); line-height: 1.5; margin: 0; }
+
+    .channel-val {
+      display: inline-block;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-item {
+      border: 1px solid var(--light-gray);
+      border-radius: var(--radius);
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    .faq-item:hover { border-color: rgba(21,101,192,0.25); }
+
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      cursor: pointer;
+      gap: 12px;
+      user-select: none;
+      background: var(--white);
+    }
+
+    .faq-q span {
+      font-family: var(--font-heading);
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .faq-toggle {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .faq-toggle svg { width: 14px; height: 14px; fill: var(--mid-gray); transition: transform var(--transition); }
+
+    .faq-item.open .faq-toggle { background: var(--accent); }
+    .faq-item.open .faq-toggle svg { fill: #fff; transform: rotate(180deg); }
+
+    .faq-ans {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s ease;
+      background: var(--off-white);
+    }
+
+    .faq-ans p {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      padding: 14px 20px;
+      border-top: 1px solid var(--light-gray);
+    }
+
+    .faq-item.open .faq-ans { max-height: 240px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .contact-wrap { grid-template-columns: 1fr; }
+      .channels-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+      .channels-grid { grid-template-columns: 1fr; }
+      .form-body { padding: 24px 20px; }
+      .form-hdr { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" role="navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <img src="logo.png" alt="Dept Logo" class="logo-img" />
+        <div class="brand-text">
+          <span class="dept-name">Cyber Security</span>
+          <span class="college-name">Dept. of Computer Science &amp; Cyber Security</span>
+        </div>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="objective.html" class="nav-link">Objective</a></li>
+        <li><a href="faculty.html" class="nav-link">Faculty</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        <li><a href="batch.html" class="nav-link">Batch</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="objective.html" class="nav-link">Objective</a>
+    <a href="faculty.html" class="nav-link">Faculty</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="batch.html" class="nav-link">Batch</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <h1>Contact Us</h1>
+    <p class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Contact</p>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section-pad" style="padding-bottom:40px;">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2>Get In Touch</h2>
+        <p>Have a question about admissions, programs, or the department? We're here to help — reach out through any channel below.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN LAYOUT -->
+  <section style="padding-bottom:72px;">
+    <div class="container">
+      <div class="contact-wrap">
+
+        <!-- LEFT: Info Panel -->
+        <div class="info-panel">
+
+          <!-- Department Info Card (dark) -->
+          <div class="dept-card reveal">
+            <div class="dept-card-header">
+              <div class="dept-shield">
+                <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+              </div>
+              <div class="dept-card-header-text">
+                <div class="label">// Department Info</div>
+                <div class="title">Cyber Security Dept.</div>
+              </div>
+            </div>
+
+            <div class="dept-info-list">
+
+              <div class="dept-info-item">
+                <div class="dept-info-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                </div>
+                <div class="dept-info-body">
+                  <div class="dept-info-label">Address</div>
+                  <div class="dept-info-value">Cyber Security Department<br>Your College Name<br>Chennai, Tamil Nadu — 600001</div>
+                </div>
+              </div>
+
+              <div class="dept-info-item">
+                <div class="dept-info-icon">
+                  <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.25.2 2.45.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+                </div>
+                <div class="dept-info-body">
+                  <div class="dept-info-label">Phone</div>
+                  <div class="dept-info-value"><a href="tel:+918667316956">+91 8667316956</a></div>
+                </div>
+              </div>
+
+              <div class="dept-info-item">
+                <div class="dept-info-icon">
+                  <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </div>
+                <div class="dept-info-body">
+                  <div class="dept-info-label">Email</div>
+                  <div class="dept-info-value"><a href="mailto:cybersecurity@college.edu">cybersecurity@college.edu</a></div>
+                </div>
+              </div>
+
+              <div class="dept-info-item">
+                <div class="dept-info-icon">
+                  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </div>
+                <div class="dept-info-body">
+                  <div class="dept-info-label">WhatsApp</div>
+                  <div class="dept-info-value"><a href="https://wa.me/918667316956" target="_blank" rel="noopener">+91 8667316956 — Chat Now</a></div>
+                </div>
+              </div>
+
+              <div class="dept-info-item">
+                <div class="dept-info-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <div class="dept-info-body">
+                  <div class="dept-info-label">Head of Department</div>
+                  <div class="dept-info-value">Dr. M. Daniel Mano<br><span style="font-size:0.82rem;color:rgba(255,255,255,0.5);">Ph.D, Computer Science &amp; Engineering</span></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Office Hours -->
+          <div class="hours-card reveal">
+            <div class="hours-card-header">
+              <div class="hicon">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+              </div>
+              <span>Office Hours</span>
+            </div>
+            <table class="hours-table">
+              <tr><td>Monday – Friday</td><td>9:00 AM – 5:00 PM</td></tr>
+              <tr><td>Saturday</td><td>9:00 AM – 1:00 PM</td></tr>
+              <tr><td>Sunday</td><td class="closed">Closed</td></tr>
+              <tr><td>Public Holidays</td><td class="closed">Closed</td></tr>
+            </table>
+            <div class="hours-note">⚡ WhatsApp queries answered within 2 hrs on working days</div>
+          </div>
+
+          <!-- Map with selector -->
+          <div class="map-card reveal">
+            <div class="map-card-header">
+              <div class="map-card-header-left">
+                <div class="micon">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                </div>
+                <span>Location</span>
+              </div>
+              <select class="loc-select" id="locationSelect" onchange="updateMap(this.value)">
+                <option value="chennai_central">Chennai Central</option>
+                <option value="anna_nagar">Anna Nagar</option>
+                <option value="t_nagar">T. Nagar</option>
+                <option value="velachery">Velachery</option>
+                <option value="tambaram">Tambaram</option>
+                <option value="porur">Porur</option>
+              </select>
+            </div>
+
+            <div class="map-frame-wrap">
+              <iframe
+                id="mapIframe"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.5!2d80.2785!3d13.0827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265!2sChennai%20Central!5e0!3m2!1sen!2sin!4v1"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Department Location Map">
+              </iframe>
+            </div>
+
+            <a id="mapDirectionLink" href="https://maps.google.com/?q=Chennai+Central+Station" target="_blank" rel="noopener" class="map-open-btn">
+              <svg viewBox="0 0 24 24"><path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/></svg>
+              Get Directions
+            </a>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="form-panel reveal">
+          <div class="form-hdr">
+            <div class="form-hdr-badge">// Send a Message</div>
+            <h2>How Can We Help You?</h2>
+            <p>Fill in the form and we'll get back to you within 24 hours.</p>
+          </div>
+
+          <div class="form-body">
+            <form id="contactForm" novalidate>
+
+              <div class="form-row">
+                <div class="fgroup">
+                  <label class="flabel" for="firstName">First Name <span class="req">*</span></label>
+                  <input class="finput" type="text" id="firstName" name="firstName" placeholder="First name" required />
+                </div>
+                <div class="fgroup">
+                  <label class="flabel" for="lastName">Last Name <span class="req">*</span></label>
+                  <input class="finput" type="text" id="lastName" name="lastName" placeholder="Last name" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="fgroup">
+                  <label class="flabel" for="email">Email Address <span class="req">*</span></label>
+                  <input class="finput" type="email" id="email" name="email" placeholder="you@example.com" required />
+                </div>
+                <div class="fgroup">
+                  <label class="flabel" for="phone">Phone Number</label>
+                  <input class="finput" type="tel" id="phone" name="phone" placeholder="+91 98765 43210" />
+                </div>
+              </div>
+
+              <div class="form-row full" style="margin-bottom:18px;">
+                <div class="fgroup">
+                  <label class="flabel" for="subject">Enquiry Type <span class="req">*</span></label>
+                  <select class="fselect" id="subject" name="subject" required>
+                    <option value="" disabled selected>Select a topic…</option>
+                    <option value="admission">Admission Enquiry</option>
+                    <option value="courses">Course Information</option>
+                    <option value="faculty">Faculty / Research</option>
+                    <option value="placement">Placement &amp; Careers</option>
+                    <option value="labs">Lab &amp; Infrastructure</option>
+                    <option value="certification">Certification Guidance</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row full" style="margin-bottom:18px;">
+                <div class="fgroup">
+                  <label class="flabel" for="message">Your Message <span class="req">*</span></label>
+                  <textarea class="ftextarea" id="message" name="message" placeholder="Tell us how we can help you…" required></textarea>
+                </div>
+              </div>
+
+              <label class="fcheck">
+                <input type="checkbox" id="consent" name="consent" required />
+                <span>I agree to be contacted by the Cyber Security Department regarding my enquiry. My information will not be shared with third parties.</span>
+              </label>
+
+              <button type="submit" class="btn-send">
+                <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                Send Message
+              </button>
+
+              <p class="form-secure">🔒 Your data is encrypted and secure. We never spam.</p>
+            </form>
+
+            <div id="formSuccess">
+              <div class="success-circle">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+              </div>
+              <h3>Message Sent!</h3>
+              <p>Thank you for reaching out. Our team will respond to your enquiry within 24 hours.</p>
+              <span class="success-tag">✓ Confirmation sent to your email</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK CHANNELS -->
+  <section style="background:var(--off-white);border-top:1px solid var(--light-gray);padding:64px 0 72px;">
+    <div class="container">
+      <div class="section-title reveal" style="margin-bottom:36px;">
+        <h2>Other Ways to Reach Us</h2>
+        <p>Prefer a direct channel? Connect with us instantly.</p>
+      </div>
+      <div class="channels-grid">
+
+        <a href="tel:+918667316956" class="channel-card reveal">
+          <div class="channel-icon" style="background:linear-gradient(135deg,#0a2a5e,#1565c0);">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.25.2 2.45.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          </div>
+          <h4>Call Us</h4>
+          <p>Speak directly with our office during working hours.</p>
+          <span class="channel-val" style="color:var(--accent);">+91 8667316956</span>
+        </a>
+
+        <a href="https://wa.me/918667316956?text=Hello%2C%20I%27m%20interested%20in%20the%20Cyber%20Security%20Department." target="_blank" rel="noopener" class="channel-card reveal">
+          <div class="channel-icon" style="background:linear-gradient(135deg,#075e54,#25D366);">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <h4>WhatsApp</h4>
+          <p>Fastest way to connect — instant replies on working days.</p>
+          <span class="channel-val" style="color:#25D366;">Chat Now →</span>
+        </a>
+
+        <a href="mailto:cybersecurity@college.edu" class="channel-card reveal">
+          <div class="channel-icon" style="background:linear-gradient(135deg,#00838f,#00bcd4);">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <h4>Email Us</h4>
+          <p>Send a detailed query to our official email. Response in 24 hrs.</p>
+          <span class="channel-val" style="color:var(--highlight);">cybersecurity@college.edu</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-pad" style="padding-bottom:80px;">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers to the most common enquiries we receive.</p>
+      </div>
+
+      <div style="max-width:760px;margin:0 auto;">
+
+        <div class="faq-item reveal">
+          <div class="faq-q"><span>When do admissions open for 2026–27?</span><div class="faq-toggle"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></div></div>
+          <div class="faq-ans"><p>Admissions for 2026–27 are currently open on a rolling basis until seats are filled. We recommend applying early. Contact us via WhatsApp or email for the latest seat availability.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <div class="faq-q"><span>What is the eligibility for B.Sc Cyber Security?</span><div class="faq-toggle"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></div></div>
+          <div class="faq-ans"><p>Candidates must have completed 10+2 (HSC) from a recognized board with a minimum of 55% aggregate. Students from any stream — Science, Commerce, or Arts — are eligible. Basic computer knowledge is an added advantage.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <div class="faq-q"><span>Do you offer placement assistance after completing the program?</span><div class="faq-toggle"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></div></div>
+          <div class="faq-ans"><p>Yes — we provide 100% placement support including mock interviews, aptitude training, soft skills development, and direct industry partnerships. Our graduates are placed in leading IT firms, cybersecurity companies, and government agencies.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <div class="faq-q"><span>Can I visit the department labs before enrolling?</span><div class="faq-toggle"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></div></div>
+          <div class="faq-ans"><p>Absolutely! We welcome prospective students and parents for lab visits. Please contact us in advance to schedule a guided tour of our Penetration Testing, Digital Forensics, and Network Security labs during working hours.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <div class="faq-q"><span>Which certifications can students pursue alongside the degree?</span><div class="faq-toggle"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></div></div>
+          <div class="faq-ans"><p>Our faculty guide students toward CEH, CompTIA Security+, CISSP, OSCP, and AWS Security Specialty certifications. We provide study resources, guidance sessions, and exam registration support.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <div class="faq-q"><span>How quickly will I receive a reply to my enquiry?</span><div class="faq-toggle"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></div></div>
+          <div class="faq-ans"><p>WhatsApp queries are answered within 2 hours on working days. Email responses within 24 hours. For urgent matters, call us directly at +91 8667316956 during office hours.</p></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="brand-icon" style="background:linear-gradient(135deg,rgba(255,255,255,0.15),rgba(0,188,212,0.2));border:1px solid rgba(255,255,255,0.15);">
+              <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:#00bcd4;"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+            </div>
+            <div>
+              <div style="font-family:var(--font-heading);font-weight:700;color:var(--white);font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;">Cyber Security Dept.</div>
+              <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);">Department of Excellence</div>
+            </div>
+          </div>
+          <p>Providing world-class cyber security education and training to build the next generation of digital defenders.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Department</a>
+            <a href="objective.html">Objectives</a>
+            <a href="faculty.html">Faculty Members</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+        <div>
+          <h4>Contact Info</h4>
+          <div class="footer-links">
+            <a href="mailto:cybersecurity@college.edu">cybersecurity@college.edu</a>
+            <a href="tel:+918667316956">+91 8667316956</a>
+          </div>
+          <div style="margin-top:16px;font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.8;">
+            Cyber Security Department<br>Your College Name<br>Chennai, Tamil Nadu — 600001
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 <span>Cyber Security Department</span>. All Rights Reserved.</div>
+        <div>Built with &#x2764; for Digital Excellence</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="cyberbot.js"></script>
+  <script src="cyber-extras.js"></script>
+
+  <script>
+    /* ---- Map Location Switcher ---- */
+    const mapLocations = {
+      chennai_central: {
+        embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.765!2d80.27565!3d13.08159!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ea5c9b3039%3A0x4e67f94bc3bb9ab1!2sChennai%20Central!5e0!3m2!1sen!2sin!4v1700000001",
+        link: "https://maps.google.com/?q=Chennai+Central+Railway+Station"
+      },
+      anna_nagar: {
+        embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.2!2d80.2098!3d13.0878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52644ef4c80f4f%3A0x9c9c9c9c9c9c9c9c!2sAnna+Nagar%2C+Chennai!5e0!3m2!1sen!2sin!4v1700000002",
+        link: "https://maps.google.com/?q=Anna+Nagar+Chennai"
+      },
+      t_nagar: {
+        embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.3!2d80.2330!3d13.0418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526793e1f5fd57%3A0x9c9c9c9c9c9c9c9c!2sT.+Nagar%2C+Chennai!5e0!3m2!1sen!2sin!4v1700000003",
+        link: "https://maps.google.com/?q=T+Nagar+Chennai"
+      },
+      velachery: {
+        embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.5!2d80.2195!3d12.9780!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d48c79c5e6d%3A0x9c9c9c9c9c9c9c9c!2sVelachery%2C+Chennai!5e0!3m2!1sen!2sin!4v1700000004",
+        link: "https://maps.google.com/?q=Velachery+Chennai"
+      },
+      tambaram: {
+        embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.2!2d80.1180!3d12.9249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525a3d18880001%3A0x9c9c9c9c9c9c9c9c!2sTambaram%2C+Chennai!5e0!3m2!1sen!2sin!4v1700000005",
+        link: "https://maps.google.com/?q=Tambaram+Chennai"
+      },
+      porur: {
+        embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.8!2d80.1565!3d13.0353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52606c3bb00001%3A0x9c9c9c9c9c9c9c9c!2sPorur%2C+Chennai!5e0!3m2!1sen!2sin!4v1700000006",
+        link: "https://maps.google.com/?q=Porur+Chennai"
+      }
+    };
+
+    function updateMap(key) {
+      const loc = mapLocations[key];
+      if (!loc) return;
+      document.getElementById('mapIframe').src = loc.embed;
+      document.getElementById('mapDirectionLink').href = loc.link;
+    }
+
+    /* ---- FAQ Accordion ---- */
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.querySelector('.faq-q').addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    /* ---- Form: consent + success ---- */
+    const form = document.getElementById('contactForm');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const consent = document.getElementById('consent');
+        let valid = true;
+
+        form.querySelectorAll('[required]').forEach(el => {
+          el.style.borderColor = '';
+          if (!el.value.trim() && el.type !== 'checkbox') {
+            el.style.borderColor = '#e53935';
+            valid = false;
+          }
+        });
+
+        if (!consent.checked) {
+          consent.style.outline = '2px solid #e53935';
+          consent.style.outlineOffset = '3px';
+          setTimeout(() => { consent.style.outline = ''; }, 2000);
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        const btn = form.querySelector('.btn-send');
+        btn.textContent = 'Sending…';
+        btn.disabled = true;
+
+        setTimeout(() => {
+          form.style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+        }, 1100);
+      });
+    }
+  </script>
+</body>
+</html>
